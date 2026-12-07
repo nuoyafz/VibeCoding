@@ -1,0 +1,52 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-07T11:30:00+08:00",
+  "items": [
+    {
+      "id": "remote-command-palette",
+      "name": "浮动命令面板",
+      "enName": "Command Palette (⌘K)",
+      "category": "micro",
+      "tagline": "Raycast / Linear 标配全局快捷键面板，居中磨砂悬浮、键盘上下即搜即达。",
+      "constraints": ["⌘K 全局触发", "scale(0.96) 显现", "方向键高亮"],
+      "prompt": "为工具类网站添加浮动命令面板（Command Palette ⌘K）：支持 Ctrl/Cmd+K 唤醒，居中磨砂玻璃悬浮（backdrop-blur-xl），采用 scale(0.96)→1 轻入场，内置实时搜索与键盘快捷键提示胶囊。",
+      "beforeLabel": "传统跳转搜索页",
+      "afterLabel": "⌘K 极速浮层",
+      "css": ".cp-box{width:146px;border-radius:10px;border:1px solid var(--border);background:var(--surface);overflow:hidden;box-shadow:0 12px 26px rgba(0,0,0,.3)}.cp-top{padding:6px 8px;border-bottom:1px solid var(--border);font-size:10px;color:var(--muted);display:flex;justify-content:space-between}.cp-row{padding:6px 8px;font-size:10px;display:flex;justify-content:space-between}.cp-hi{background:rgba(99,102,241,.2);color:#a5b4fc}",
+      "beforeHtml": "<div style='font-size:11px;color:var(--muted)'>点击菜单 → 跳转新页面搜索</div>",
+      "afterHtml": "<div class='cp-box'><div class='cp-top'><span>搜索命令...</span><kbd>ESC</kbd></div><div class='cp-row cp-hi'><span>✦ 切换暗色主题</span><span>↵</span></div><div class='cp-row'><span>❐ 复制全部收藏</span><span>⌘C</span></div></div>",
+      "previewCode": "// 监听 Cmd/Ctrl + K 打开磨砂命令面板\nuseEffect(() => {\n  const onKey = (e: KeyboardEvent) => {\n    if ((e.metaKey || e.ctrlKey) && e.key === 'k') {\n      e.preventDefault();\n      setOpen(true);\n    }\n  };\n  window.addEventListener('keydown', onKey);\n  return () => window.removeEventListener('keydown', onKey);\n}, []);"
+    },
+    {
+      "id": "remote-aurora-bg",
+      "name": "极光流动背景",
+      "enName": "Aurora Borealis Background",
+      "category": "atmosphere",
+      "tagline": "超缓慢漂移的多色柔光极光幕布，为 AI 产品首屏注入梦幻却克制的科技张力。",
+      "constraints": ["周期 ≥ 14s", "高模糊低饱和", "零文字干扰"],
+      "prompt": "在暗色 Hero 顶部叠加极光流动背景（Aurora Background）：使用 3 层低透明度青蓝/靛紫渐变带配合 filter: blur(48px)，以 16s 慢速平移呼吸循环，保持暗色正文高对比可读。",
+      "beforeLabel": "纯黑无氛围",
+      "afterLabel": "慢速极光漂移",
+      "css": "@keyframes auMove{0%,100%{transform:translateX(-12%) rotate(-6deg)}50%{transform:translateX(12%) rotate(6deg)}}.au-box{width:146px;height:88px;border-radius:10px;background:#09090b;border:1px solid rgba(255,255,255,.1);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:600}.au-glow{position:absolute;inset:-24px;background:linear-gradient(120deg,transparent 15%,rgba(56,189,248,.42) 40%,rgba(129,140,248,.45) 60%,transparent 85%);filter:blur(22px);animation:auMove 5s ease-in-out infinite}",
+      "beforeHtml": "<div class='au-box'>纯黑单调底</div>",
+      "afterHtml": "<div class='au-box'><div class='au-glow'></div><span style='position:relative;z-index:2'>Aurora 极光氛围</span></div>",
+      "previewCode": "<div className=\"pointer-events-none absolute -inset-10 bg-gradient-to-r from-sky-400/20 via-indigo-500/25 to-purple-500/20 blur-3xl animate-[aurora_16s_ease-in-out_infinite]\" />"
+    },
+    {
+      "id": "remote-scroll-progress-bar",
+      "name": "顶部阅读进度细线",
+      "enName": "Scroll Progress Bar",
+      "category": "motion",
+      "tagline": "吸顶导航最顶部的一条 2px 渐变细线，随页面阅读深度丝滑延展，零干扰掌控进度。",
+      "constraints": ["2px 极细高度", "scaleX GPU 驱动", "transform-origin: left"],
+      "prompt": "在页面最顶部固定一条 2px 高度的阅读进度细线（Scroll Progress Bar）：背景为青蓝至靛紫渐变，使用 Framer Motion useScroll + useSpring 驱动 scaleX（transform-origin: left），丝滑反馈滚动进度。",
+      "beforeLabel": "无阅读进度感知",
+      "afterLabel": "2px 顶部渐变进度",
+      "css": ".pb-win{width:100%;height:132px;border-radius:10px;border:1px solid var(--border);background:var(--surface);overflow-y:auto;position:relative}.pb-bar{position:sticky;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,#38bdf8,#6366f1);transform-origin:left;transform:scaleX(.18);transition:transform .1s linear}.pb-body{padding:12px;height:240px;font-size:11px;color:var(--muted)}",
+      "beforeHtml": "<div class='pb-win'><div class='pb-body'>长文章向下滚动，不知道还有多长...</div></div>",
+      "afterHtml": "<div class='pb-win' id='pbWin'><div class='pb-bar' id='pbBar'></div><div class='pb-body'>向下滚动看顶部 2px 渐变进度条实时延伸 ✨</div></div>",
+      "js": "const w=document.getElementById('pbWin'),b=document.getElementById('pbBar');if(w&&b){w.addEventListener('scroll',()=>{const p=w.scrollTop/Math.max(1,w.scrollHeight-w.clientHeight);b.style.transform='scaleX('+(0.12+p*0.88)+')';});}",
+      "previewCode": "const { scrollYProgress } = useScroll();\nconst scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 28 });\n\n<motion.div style={{ scaleX }} className=\"fixed top-0 left-0 right-0 z-50 h-[2px] origin-left bg-gradient-to-r from-sky-400 to-indigo-500\" />"
+    }
+  ]
+}
